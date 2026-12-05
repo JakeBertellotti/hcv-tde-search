@@ -1,0 +1,56 @@
+# Tidal disruption events in the Hubble Catalog of Variables
+
+Code for three linked projects:
+
+1. **Upper limit on the number of TDEs in the HCV** (`hcv_nuclear/`). Simulate TDE flares in every galaxy nucleus that
+   the Hubble Catalog of Variables (HCV) monitored in the five CANDELS fields, and run each through the HCV's own variability test.
+   Extend the result to the whole catalogue with a transfer calibrated on CANDELS. Turn the expected number into 95% and 99.73% upper limits.
+2. **Searching the HCV for TDE candidates** (`hcv_nuclear/`, `hst_images/`, `hst_like/`, `hcv_test/`). Select variables at galaxy nuclei, measure them with
+   aligned difference photometry on public Hubble Legacy Archive cutouts, compare TDE / SN / AGN / artefact models, and
+   cross-check X-ray catalogues.
+3. **Retraining the ZTF tdescore classifier** on public data (`ztf_training/`): BTS labels, then BTS + TNS labels.
+
+This repository holds only the code written for these projects. It does not include
+[tdescore](https://github.com/robertdstein/tdescore) (Stein et al.), which `ztf_training/` and parts of
+`hst_like/` import. Install it separately.
+
+## Layout
+
+| Folder | What it does |
+|---|---|
+| `hcv_nuclear/` | The TDE upper limit (CANDELS and whole HCV), candidate selection and ranking, and the paper, one-pager and derivation generators. See `hcv_nuclear/README.md`. |
+| `hcv_nuclear/pipeline/` | Data download and the steps between the main scripts. `run_bound.sh` runs the whole bound in order. |
+| `hcv_nuclear/coverage_checks/` | Separate checks, not merged into the main result: TDEs fainter than the luminosity function, CANDELS sources without a galaxy match, and crowded fields. Each folder has a README with its results. |
+| `hst_images/` | HLA cutout download, difference-image forced photometry at the nucleus, and the injection-recovery test. |
+| `hst_like/` | Hubble-like TDE classifiers trained on ZTF and Swift UV light curves degraded to Hubble sampling and injected into real HSC photometry. Results are in `RESULTS.md`. |
+| `hcv_test/` | Labelled real HCV test set: AGN from Milliquas, SNe from TNS and the Open Supernova Catalog. |
+| `ztf_training/` | Fink alert download, host crossmatches, tdescore feature runs and training. `tns_retrain/` adds the TNS labels. |
+
+## Main result (in `hcv_nuclear/RESULTS_LOG.md` and the paper)
+
+These are upper limits on the number of TDEs the HCV variability flag would have caught. The rate and the recall of the HCV rule are both marginalised.
+Each cell gives the 95% limit, with the 99.73% limit in brackets.
+
+| Redshift evolution of the TDE rate | CANDELS | Whole HCV (fields <= 3x CANDELS density) |
+|---|---|---|
+| Falls with z (Kochanek 2016) | 1 (2) | 1 (2) |
+| Constant | 2 (3) | 3 (4) |
+| Karmen et al., realistic | 3 (5) | 5 (8) |
+| Karmen et al., most extreme | 14 (20) | 23 (32) |
+
+Every input comes from a cited source: Yao et al. 2023 (rate and luminosity function), Karmen et al. 2026 (evolution),
+3D-HST v4.1.5 (hosts), the HST instrument handbooks (pivot wavelengths and aperture corrections, `hcv_nuclear/data/hst_filters.csv`), and
+Whitmore et al. 2016 (the HCV method).
+
+## Requirements
+
+Python 3.10+, with numpy, pandas, scipy, astropy, matplotlib, scikit-learn, xgboost, imbalanced-learn, joblib, requests,
+astroquery, extinction and sfdmap. The LaTeX write-ups need pdflatex.
+
+Paths are passed as arguments or environment variables. `TDESCORE_DATA` is tdescore's data folder.
+`BTS_SOURCES` and `BTS_ALL` are the BTS source lists, and `CANDELS_WD` / `HCV_RUN` are the work folders used by the coverage checks.
+
+## Credentials
+
+`ztf_training/tns_extra_sources.py` needs your own TNS bot ID, bot name and API key, given on the command line.
+None are stored in this repository. Never commit them.
