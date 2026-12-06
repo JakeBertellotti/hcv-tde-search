@@ -1,0 +1,48 @@
+{
+ "offnuclear_rejection": {
+  "0.15-0.3": {
+   "n": 9,
+   "frac_rejected": 0.0
+  },
+  "0.3-0.5": {
+   "n": 2,
+   "frac_rejected": 0.0
+  },
+  "0.5-1.0": {
+   "n": 7,
+   "frac_rejected": 0.0
+  }
+ },
+ "metric": "flare_peak_r04_off_arcsec",
+ "R_arcsec": 0.30692657778502574,
+ "eff_offset": 0.9465648854961832,
+ "eff_confirm": 0.8,
+ "n_inj_images": 131,
+ "top50": {
+  "processed": 50,
+  "unprocessed_kept": 0,
+  "confirmed": 41,
+  "confirmed_and_nuclear": 37,
+  "N_tde_expected": 0.21792980635904688,
+  "recall_vs_hcv": 0.35974103142674857,
+  "recall_vs_detectable": 0.1802078865263392
+ },
+ "top100": {
+  "processed": 98,
+  "unprocessed_kept": 2,
+  "confirmed": 76,
+  "confirmed_and_nuclear": 71,
+  "N_tde_expected": 0.3994388633029735,
+  "recall_vs_hcv": 0.659361613159964,
+  "recall_vs_detectable": 0.33029916629999334
+ },
+ "top200": {
+  "processed": 192,
+  "unprocessed_kept": 8,
+  "confirmed": 143,
+  "confirmed_and_nuclear": 141,
+  "N_tde_expected": 0.5962618053227802,
+  "recall_vs_hcv": 0.9842611271530073,
+  "recall_vs_detectable": 0.493053619184924
+ }
+}

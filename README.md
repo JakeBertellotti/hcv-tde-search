@@ -1,6 +1,6 @@
 # Tidal disruption events in the Hubble Catalog of Variables
 
-Code for three linked projects:
+Code for four linked projects:
 
 1. **Upper limit on the number of TDEs in the HCV** (`hcv_nuclear/`). Simulate TDE flares in every galaxy nucleus that
    the Hubble Catalog of Variables (HCV) monitored in the five CANDELS fields, and run each through the HCV's own variability test.
@@ -8,7 +8,10 @@ Code for three linked projects:
 2. **Searching the HCV for TDE candidates** (`hcv_nuclear/`, `hst_images/`, `hst_like/`, `hcv_test/`). Select variables at galaxy nuclei, measure them with
    aligned difference photometry on public Hubble Legacy Archive cutouts, compare TDE / SN / AGN / artefact models, and
    cross-check X-ray catalogues.
-3. **Retraining the ZTF tdescore classifier** on public data (`ztf_training/`): BTS labels, then BTS + TNS labels.
+3. **A more efficient search for TDEs in the HCV** (`hcv_nuclear/search_recall/`). An outlier-robust flare-template
+   search, with its recall measured on the same injected TDEs as the bound, compared with an earlier selection algorithm, and run on
+   every HCV light curve in fields <= 3x CANDELS density (182,326 sources). Ranked candidate lists are included.
+4. **Retraining the ZTF tdescore classifier** on public data (`ztf_training/`): BTS labels, then BTS + TNS labels.
 
 This repository holds only the code written for these projects. It does not include
 [tdescore](https://github.com/robertdstein/tdescore) (Stein et al.), which `ztf_training/` and parts of
@@ -20,6 +23,7 @@ This repository holds only the code written for these projects. It does not incl
 |---|---|
 | `hcv_nuclear/` | The TDE upper limit (CANDELS and whole HCV), candidate selection and ranking, and the paper, one-pager and derivation generators. See `hcv_nuclear/README.md`. |
 | `hcv_nuclear/pipeline/` | Data download and the steps between the main scripts. `run_bound.sh` runs the whole bound in order. |
+| `hcv_nuclear/search_recall/` | The robust search: recall on injected TDEs in CANDELS and the whole HCV, the difference-image offset test, and the search on every in-scope light curve. See its README. |
 | `hcv_nuclear/coverage_checks/` | Separate checks, not merged into the main result: TDEs fainter than the luminosity function, CANDELS sources without a galaxy match, and crowded fields. Each folder has a README with its results. |
 | `hst_images/` | HLA cutout download, difference-image forced photometry at the nucleus, and the injection-recovery test. |
 | `hst_like/` | Hubble-like TDE classifiers trained on ZTF and Swift UV light curves degraded to Hubble sampling and injected into real HSC photometry. Results are in `RESULTS.md`. |
