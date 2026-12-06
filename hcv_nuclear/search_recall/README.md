@@ -3,6 +3,10 @@
 Every simulated TDE comes from the same injection as the main bound: real CANDELS HCV light curves, Yao+2023 rates and luminosity function, and the HCV detection rule. This is a copy of tde_yield.py; the main script is untouched.
 Recall is given relative to the TDEs the HCV flags. The manual stages (rise and decay times, nuclear position, crowding) are not modelled, so every recall here is an upper limit.
 
+**Credit:** the starting point of this search, and the baseline it is compared with, is the TDE selection algorithm of
+Elliot M. Schweitzer (Schweitzer, E. M. 2026, "Discovery of Tidal Disruption Event Candidates in the Hubble Catalog of Variables", Pitzer Senior Theses 242, Scholarship @ Claremont (https://scholarship.claremont.edu/pitzer_theses/242)). Step 1 reimplements it from the thesis text (`thesis_shape`, `thesis_select`); the
+algorithm design is his, and any errors in the reimplementation are ours.
+
 ## Summary
 
 An outlier-robust flare-template search (V4: errors from the scatter of non-variable peers, the most deviant point

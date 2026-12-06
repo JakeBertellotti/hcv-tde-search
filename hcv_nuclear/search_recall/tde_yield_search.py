@@ -1,6 +1,8 @@
 """
 SEARCH-RECALL COPY of tde_yield.py (main script untouched). Adds, for every injected TDE, the automated selection of
-Schweitzer (2026, Pitzer senior thesis, Sec. 4.2-4.4) and records the probability that it would be selected:
+E. M. Schweitzer (2026, "Discovery of Tidal Disruption Event Candidates in the Hubble Catalog of Variables",
+Pitzer Senior Theses 242, https://scholarship.claremont.edu/pitzer_theses/242; Sec. 4.2-4.4; algorithm design is his,
+reimplemented here from the thesis text) and records the probability that it would be selected:
   p_thesis = flagged by the HCV (the thesis searches HCV variables) AND passes the thesis pre-filters and shape selection.
 The manual stage (rise/decay times, nuclear position, crowded fields) is not modelled, so p_thesis is an upper limit
 for the full thesis search.
@@ -170,7 +172,7 @@ _cdf = np.concatenate([[0], np.cumsum(0.5 * (_phi[1:] + _phi[:-1]) * np.diff(_lg
 _cdf /= _cdf[-1]
 
 
-# ---- Schweitzer (2026) automated selection, Sec. 4.3-4.4 ----------------------------------------
+# ---- E. M. Schweitzer (2026, Pitzer Senior Theses 242) selection, Sec. 4.3-4.4 (his design, our reimplementation) ----------------------------------------
 X_BASE, X_HI = 2.0, 3.0          # "a scaling factor of at least X = 2"; X = 3 for points with E_syn outside 2 sigma
 
 

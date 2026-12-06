@@ -58,3 +58,15 @@ Paths are passed as arguments or environment variables. `TDESCORE_DATA` is tdesc
 
 `ztf_training/tns_extra_sources.py` needs your own TNS bot ID, bot name and API key, given on the command line.
 None are stored in this repository. Never commit them.
+
+## Acknowledgements
+
+The search in `hcv_nuclear/search_recall/` builds on the TDE selection algorithm developed by **Elliot M. Schweitzer**
+(Pitzer College) in his senior thesis: Schweitzer, E. M. 2026, "Discovery of Tidal Disruption Event Candidates in the Hubble Catalog of Variables", Pitzer Senior Theses 242, Scholarship @ Claremont (https://scholarship.claremont.edu/pitzer_theses/242). The pairwise rise/fall shape test and pre-filters in
+`search_recall/tde_yield_search*.py` (`thesis_shape`, `thesis_select`) are our reimplementation of his method from the
+description in the thesis, used to measure its recall and as the starting point for the improved selections. The
+algorithm design is his; any errors in the reimplementation are ours.
+
+## License
+
+MIT, for the code in this repository (see [LICENSE](LICENSE)). tdescore, which some scripts import, has its own licence.
