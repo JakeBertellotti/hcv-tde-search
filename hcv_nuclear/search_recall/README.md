@@ -45,6 +45,9 @@ python ../fetch_lc.py ids_3x.csv full/lc_3x.csv 12
 python full/full_search.py $H/summary_all.pkl full/lc_3x.csv full/real_3x.csv 3
 python full/full_search.py $H/summary_all.pkl $RUN/lc_sample.csv full/real_sample.csv 3
 BMIN=10 python full/analyse_full.py $RUN full/real_3x.csv full/real_sample.csv -- runs/step6_full_b10
+# per-visit movies of the candidates (needs a clone of hcv-tde; fetches public HLA cutouts and HSC photometry)
+python movies/make_candidate_movies.py ../../../hcv-tde OUT 4 runs/step6_full_b10_candidates_ext_all_N200.csv \
+    runs/step6_full_b10_candidates_ext_hcv_N20.csv -- $C/lc.pkl $RUN/lc.pkl full/lc_3x.csv
 ```
 
 `ids_3x.csv` = every HCV MatchID in fields <= 3x CANDELS density, excluding CANDELS galaxy nuclei and the 43k sample.
@@ -213,3 +216,18 @@ sources; no CANDELS nuclei). Cost: HCV-flagged TDEs 1.00 -> 0.963 (-3.5%), detec
 | 500 | 1.18 -> 1.20 | 0.60 -> 0.61 |
 
 Adopted: the cut improves yield at every fixed workload. Candidate lists: `runs/step6_full_b10_candidates_*.csv`.
+
+## Candidate movies (movies/make_candidate_movies.py)
+
+There is one GIF per candidate and band, for the union of the top-200 "every source" list and the top-20
+"HCV-flagged" list (202 objects). The movies are drawn by hcv-tde's `scripts/profile_movies.py --photocentre`,
+unchanged. Each frame shows the visit's image, a cut across the object (against the median of all visits),
+and the HSC MagAper2 light curve. The image and the cut are centred on the light-weighted photocentre of the
+registered median.
+
+The wrapper corrects one problem with the HLA cutouts. The cutout service centres each cutout on the requested
+position in HLA's corrected astrometry: the galaxy is within ~0.05" of the centre pixel in every drizzled frame.
+The header WCS it writes is not corrected. It is 0.1-0.4" off in CANDELS frames and up to 2.7" off in GOODS 2002
+(programme 9425). The wrapper re-anchors each header on the centre pixel and caps the registration search at
+0.25". Without the cap, cosmic rays in single-visit frames pulled frames by 2-3". On the test object (100529660),
+69 frames register within 0.07"; 2 keep the re-anchored header and are labelled "not registered" in the movie.
